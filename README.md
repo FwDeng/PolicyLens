@@ -37,6 +37,61 @@ This case demonstrates how our framework:
 
 The example underscores the value of systematic policy impact analysis before implementation.
 
+## Quick Start
+
+### Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+> For GPU-accelerated HDBSCAN, install [RAPIDS cuML](https://rapids.ai/) via conda.
+
+### Configure
+
+Copy the default config and fill in your API keys:
+
+```bash
+export DEEPSEEK_API_KEY="your-deepseek-api-key"
+export AMAP_API_KEY="your-amap-api-key"
+```
+
+Or edit `config/settings.yaml` directly.
+
+### Run the pipeline
+
+```bash
+python scripts/run_pipeline.py --config config/settings.yaml
+```
+
+### Run individual stages
+
+```bash
+# Load and filter corpus
+python scripts/run_pipeline.py --config config/settings.yaml --stage load
+
+# Topic modelling
+python scripts/run_pipeline.py --config config/settings.yaml --stage topic
+
+# LLM causal extraction
+python scripts/run_pipeline.py --config config/settings.yaml --stage llm
+
+# Statistical analysis
+python scripts/run_pipeline.py --config config/settings.yaml --stage stats
+```
+
+Or use the standalone scripts:
+
+```bash
+python scripts/run_topic_modeling.py
+python scripts/run_causal_analysis.py
+python scripts/run_statistics.py
+```
+
+## Data
+As an example, the OpenNewsArchive dataset is available at the following link:
+[Link](https://opendatalab.com/OpenDataLab/OpenNewsArchive)
+
 ## Notice on Usage
 - This repository corresponds to the research paper: *Reading Between the Lines: Using Large Language Models to Uncover Causal Pathways in Transport Policy*
-- The repository is under active organization and will be made publicly available soon.
+- The repository is being further organized, refined, and optimized.

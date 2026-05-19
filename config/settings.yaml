@@ -1,0 +1,94 @@
+# ==================================================
+# Configuration
+# ==================================================
+
+
+# Data Paths
+data:
+  raw_path: "/mnt/data/news"
+  processed_dir: "data/processed"
+  output_dir: "data/output"
+
+# Text Filtering
+filtering:
+  primary_keyword: "traffic"
+  secondary_keywords:
+    - "policy"
+    - "measure"
+    - "countermeasure"
+    - "governance"
+
+# LLM
+llm:
+  provider: "deepseek"
+  deepseek:
+    api_key: "${DEEPSEEK_API_KEY}"
+    base_url: "https://api.deepseek.com/v1/chat/completions"
+    model: "deepseek-chat"
+    max_tokens: 8000
+    temperature: 0.3
+    timeout: 30
+  qwen:
+    api_key: "${QWEN_API_KEY}"
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
+    model: "qwen-plus"
+    max_tokens: 8000
+    temperature: 0.3
+    timeout: 30
+  chatgpt:
+    api_key: "${OPENAI_API_KEY}"
+    base_url: "https://api.openai.com/v1/chat/completions"
+    model: "gpt-4o"
+    max_tokens: 8000
+    temperature: 0.3
+    timeout: 30
+
+# Topic Modeling
+topic_modeling:
+  word2vec_model: "sgns.sogou.word.bz2"
+  hdbscan_min_samples: 10
+  language: "chinese (simplified)"
+  search_keywords:
+    - "traffic"
+    - "vehicle"
+    - "road"
+    - "bus"
+    - "congestion"
+
+# Geocoding
+geocoding:
+  api_key: "${AMAP_API_KEY}"
+  api_url: "https://restapi.amap.com/v3/geocode/geo"
+
+# Sentence Embedding
+embedding:
+  model_name: "sentence-transformers/paraphrase-MiniLM-L6-v2"
+  device: "cuda:0"
+  batch_size: 32
+
+# Keyword Category Mapping
+analysis:
+  translate_dict:
+    "交通安全": "Traffic safety"
+    "交通管制": "Traffic control"
+    "交通管理": "Traffic management"
+    "交通整治": "Traffic regulation enforcement"
+    "交通拥堵": "Traffic congestion"
+    "公共交通": "Public transportation"
+    "交通建设": "Transportation infrastructure"
+    "物流": "Logistics"
+    "智慧交通": "Intelligent transportation systems (ITS)"
+    "限行": "Traffic restrictions"
+    "共享出行": "Shared mobility"
+    "绿色交通": "Green transportation"
+    "新能源汽车": "New energy vehicles (NEVs)"
+
+# Visualization
+visualization:
+  font_path: null
+  font_family: "Arial"
+  figure_dpi: 300
+
+# Scheduling
+scheduling:
+  delay_hours: 0
